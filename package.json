@@ -1,0 +1,21 @@
+{
+    "name": "emojic",
+    "version": "1.0.0",
+    "main": "dist/cli.js",
+    "type": "commonjs",
+    "scripts": {
+        "build": "tsc",
+        "dev": "ts-node src/cli.ts",
+        "start": "node dist/cli.js",
+        "test": "vitest"
+    },
+    "bin": {
+        "emojic": "./dist/cli.js"
+    },
+    "devDependencies": {
+        "@types/node": "^24.10.1",
+        "ts-node": "^10.9.2",
+        "typescript": "^5.9.3",
+        "vitest": "^4.0.10"
+    }
+}
