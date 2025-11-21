@@ -75,11 +75,18 @@ Use the delimiter emojis to create strings:
 🗣️Hello World!🗣️
 ```
 
+### No-Strings Mode:
+Add `🚫🗣️` at the beginning of your `.emojic` file to disable string literals.
+
+If you try to use `🗣️` in no-strings mode, you'll get an error:
+```
+Error: Cannot print strings in 🚫🗣️ mode
+```
+
 ## Contributing
 This was just a one-day fun project, but feel free to open issues or PRs if you want to add features or fix bugs! Fork the repo, make your changes, and submit a pull request.
 
 Current Ideas in my mind:
-- Have a no string mode (🚫🗣️ mode)
 - Add ASCII printing
 - Add an official REPL
 - Add a Playground website

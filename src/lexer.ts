@@ -13,6 +13,11 @@ export type Token =
     | { type: 'LOOP_BEGIN' }
     | { type: 'LOOP_END' }
 
+export type LexResult = {
+    tokens: Token[]
+    noStringsMode: boolean
+}
+
 const DIGIT_MAP: Record<string, string> = {
     '0️⃣': '0', '0⃠': '0',
     '1️⃣': '1', '1⃠': '1',
@@ -52,7 +57,15 @@ function readDigit(src: string, i: number): { digit: string | null, size: number
     return { digit: null, size: 0 }
 }
 
-export function lex(source: string): Token[] {
+const NO_STRINGS_MODE = '🚫🗣️'
+
+export function lex(source: string): LexResult {
+    let noStringsMode = false
+    if(source.startsWith(NO_STRINGS_MODE)) {
+        noStringsMode = true
+        source = source.slice(NO_STRINGS_MODE.length)
+    }
+    
     const tokens: Token[] = []
     let i = 0
     while(i < source.length) {
@@ -66,6 +79,7 @@ export function lex(source: string): Token[] {
 
         // Strings
         if(source.startsWith(STRING_DELIMITER, i)) {
+            if(noStringsMode) throw new Error('Cannot print strings in 🚫🗣️  mode')
             i += STRING_DELIMITER.length
             let str = ''
             while(i < source.length && !source.startsWith(STRING_DELIMITER, i)) {
@@ -107,5 +121,5 @@ export function lex(source: string): Token[] {
         }
         throw new Error(`Unexpected character at index ${i}: '${char}'`)
     }
-    return tokens
+    return { tokens, noStringsMode }
 }
